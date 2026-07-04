@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mission: Make Timo Smile 🎂</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <main class="app">
+    <div class="progress-container">
+      <div id="progress-bar"></div>
+    </div>
+
+    <section id="home" class="screen active">
+      <h1>🎂 Mission: Make Timo Smile</h1>
+      <p>
+        Welcome, Timo.<br>
+        Your birthday mission starts now.
+      </p>
+      <button onclick="showScreen('camera')">Start Mission 🚀</button>
+    </section>
+
+    <section id="camera" class="screen">
+      <h1>🎥 Camera Ready?</h1>
+      <p>
+        Before you start it, make sure you set your camera.<br>
+        Your beloved friend wants to see your reaction!!! 📸
+      </p>
+      <p id="camera-note" class="hidden result-message"></p>
+      <div class="camera-footer">
+        <button id="camera-roll" class="gold-button" onclick="handleCameraRoll()">Let's roll! 🚀!</button>
+        <button id="camera-ready" class="hidden gold-button" onclick="showScreen('level1')">Buckle up, Birthday boy 💺</button>
+      </div>
+    </section>
+
+    <section id="level1" class="screen">
+      <h1>Level 1 🎁</h1>
+      <p>Where is this mission come from?</p>
+      <div class="quiz-buttons level1-quiz">
+        <button class="gold-button" onclick="handleCountryChoice('Thailand')">Thailand</button>
+        <button class="gold-button" onclick="handleCountryChoice('America')">America</button>
+        <button class="gold-button" onclick="handleCountryChoice('Germany')">Germany</button>
+        <button class="gold-button" onclick="handleCountryChoice('Taiwan')">Taiwan</button>
+      </div>
+      <div class="level1-footer">
+        <p id="level1-result" class="hidden result-message"></p>
+        <button id="level1-next" class="hidden gold-button" onclick="showScreen('level2')">Next →</button>
+      </div>
+    </section>
+
+    <section id="level2" class="screen">
+      <h1>Level 2 🧩</h1>
+      <p>What nicknames has Olivia called you?</p>
+      <div class="quiz-buttons level2-quiz">
+        <button class="nickname-button" data-name="Sweet Pea" onclick="handleNicknameToggle('Sweet Pea')">Sweet Pea</button>
+        <button class="nickname-button" data-name="Dr, Kraus" onclick="handleNicknameToggle('Dr, Kraus')">Dr, Kraus</button>
+        <button class="nickname-button" data-name="Horny King 🤴" onclick="handleNicknameToggle('Horny King 🤴')">Horny King 🤴</button>
+        <button class="nickname-button" data-name="Evil King" onclick="handleNicknameToggle('Evil King')">Evil King</button>
+        <button class="nickname-button" data-name="My precious baby" onclick="handleNicknameToggle('My precious baby')">My precious baby</button>
+        <button class="nickname-button" data-name="Daddy" onclick="handleNicknameToggle('Daddy')">Daddy</button>
+        <button class="nickname-button" data-name="Gooning king" onclick="handleNicknameToggle('Gooning king')">Gooning king</button>
+        <button class="nickname-button" data-name="Goblin" onclick="handleNicknameToggle('Goblin')">Goblin</button>
+        <button class="nickname-button" data-name="Smart King" onclick="handleNicknameToggle('Smart King')">Smart King</button>
+        <button class="nickname-button" data-name="Schatzi" onclick="handleNicknameToggle('Schatzi')">Schatzi</button>
+        <button class="nickname-button" data-name="Honey" onclick="handleNicknameToggle('Honey')">Honey</button>
+        <button class="nickname-button" data-name="Babe" onclick="handleNicknameToggle('Babe')">Babe</button>
+        <button class="nickname-button" data-name="柯廷墨" onclick="handleNicknameToggle('柯廷墨')">柯廷墨</button>
+        <button class="nickname-button" data-name="茶寶" onclick="handleNicknameToggle('茶寶')">茶寶</button>
+        <button class="nickname-button" data-name="Darling" onclick="handleNicknameToggle('Darling')">Darling</button>
+        <button class="nickname-button" data-name="Pookie" onclick="handleNicknameToggle('Pookie')">Pookie</button>
+      </div>
+      <div class="level2-footer">
+        <p id="level2-result" class="hidden result-message"></p>
+        <button id="level2-next" class="hidden gold-button" onclick="showScreen('level3')">Next →</button>
+      </div>
+    </section>
+
+    <section id="level3" class="screen">
+      <h1>Level 3 💌</h1>
+      <p>🕊️Little Birdy got you something✉︎</p>
+      <button onclick="openLetterPage()">See what the birdy brings me.</button>
+    </section>
+
+    <section id="letter" class="screen">
+      <h1>🎂Birthday Letter ✉︎</h1>
+      <div class="letter-progress-line">
+        <div class="letter-progress-label">Reading progress</div>
+        <div class="letter-progress-container">
+          <div id="letter-progress-bar"></div>
+        </div>
+      </div>
+      <div class="letter-card" id="letter-card">
+        <p id="letter-text">Your letter will appear here.</p>
+      </div>
+      <div id="letter-image" class="letter-image hidden">
+        <img src="avatar.png" alt="Avatar picture" />
+      </div>
+      <div class="letter-footer">
+        <button id="letter-back" class="gold-button hidden" onclick="goBackLetter()">← Zurück</button>
+        <button id="letter-show-pic" class="gold-button hidden" onclick="showMeThePic()">Show me the pic!</button>
+        <button id="letter-next" class="gold-button" onclick="advanceLetter()">Weiter ⭐</button>
+      </div>
+    </section>
+
+    <section id="ending" class="screen">
+      <h1>Mission Completed?</h1>
+      <p>How do you feel about the mission?</p>
+      <div class="ending-container">
+        <div class="ending-buttons" id="ending-buttons">
+          <button id="ending-yes" class="gold-button" onclick="handleEndingYes()">Yeah! I'm happy.</button>
+          <button id="ending-no" class="gold-button" onclick="handleEndingNo(event)">Hell nah, wtf is this?</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="final" class="screen">
+      <h1>Mission completed 🎉</h1>
+      <p>Timo, thanks for playing.</p>
+      <p>Alles Gute zum Geburtstag! 🎂</p>
+      <p>🧡🧡🧡</p>
+      <div class="final-image">
+        <img src="final bday.png" alt="Final birthday image" />
+      </div>
+      <button onclick="showScreen('home')">Play again</button>
+    </section>
+
+  </main>
+
+  <div class="site-credit">Made with lots of love 🧡 and Taiwanese Wi-Fi.<br>© 2026 Siying P. All rights reserved.</div>
+
+  <!-- Avatar modal (hidden until opened) -->
+  <div id="avatar-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-backdrop" onclick="closeModal()"></div>
+    <div class="modal-content" role="dialog" aria-modal="true">
+      <button class="modal-close" aria-label="Close" onclick="closeModal()">×</button>
+      <img src="avatar.png" alt="Avatar picture" />
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

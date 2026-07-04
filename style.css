@@ -1,0 +1,362 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #121a2a;
+  color: white;
+  font-family: cascade, "Helvetica Neue";
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.app {
+  width: 90%;
+  max-width: 650px;
+  text-align: center;
+}
+
+.screen {
+  display: none;
+  padding: 40px 25px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.screen.active {
+  display: block;
+}
+
+h1 {
+  font-size: 36px;
+}
+
+p {
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+.home-note {
+  display: block;
+  font-size: 0.88em;
+  margin: 8px 0;
+  opacity: 0.88;
+}
+
+button {
+  margin-top: 18px;
+  padding: 12px 24px;
+  font-size: 18px;
+  font-family: inherit;
+  border: 1px solid #e6c200;
+  border-radius: 12px;
+  cursor: pointer;
+  background: linear-gradient(145deg, #ffd700, #ffcc00);
+  color: #111;
+  box-shadow: 0 8px 18px rgba(255, 215, 0, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  min-width: 140px;
+}
+
+button:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(255, 215, 0, 0.35);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+.hidden {
+  display: none;
+}
+
+.result-message {
+  margin-top: 20px;
+  font-size: 20px;
+  display: inline-block;
+}
+
+.level1-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  width: 100%;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateY(-8px);
+  }
+  50% {
+    transform: translateY(2px);
+  }
+  75% {
+    transform: translateY(-4px);
+  }
+}
+
+.result-message.bounce {
+  animation: bounce 0.8s ease;
+}
+
+.quiz-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+  justify-items: center;
+}
+
+.level1-quiz {
+  grid-template-columns: repeat(2, minmax(120px, 1fr));
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.nickname-button {
+  min-width: 120px;
+}
+
+.nickname-button.selected {
+  filter: brightness(0.78) saturate(0.9);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35) inset;
+}
+
+.level2-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  width: 100%;
+}
+
+.camera-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  width: 100%;
+}
+
+.progress-container {
+  width: 100%;
+  height: 12px;
+  background: #FFFFFF;
+  border-radius: 20px;
+  margin-bottom: 30px;
+  overflow: hidden;
+}
+
+#progress-bar {
+  width: 20%;
+  height: 100%;
+  background: #FFAA33;
+  transition: 0.4s;
+}
+
+.letter-progress-line {
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.letter-progress-label {
+  font-size: 14px;
+  opacity: 0.75;
+  margin-bottom: 8px;
+}
+
+.letter-progress-container {
+  width: 100%;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+#letter-progress-bar {
+  width: 0%;
+  height: 100%;
+  background: #ffd700;
+  transition: width 0.25s ease;
+  color: #111;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.letter-card {
+  background: #fdf6e3;
+  color: #1f2937;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  padding: 24px;
+  max-height: 58vh;
+  overflow-y: auto;
+  text-align: left;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.12);
+}
+
+.letter-image {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.letter-image img {
+  max-width: 100%;
+  border-radius: 18px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
+}
+
+/* Modal / lightbox for avatar */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200;
+}
+.modal.hidden {
+  display: none;
+}
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+}
+.modal-content {
+  position: relative;
+  z-index: 1201;
+  background: #fdf6e3;
+  padding: 16px;
+  border-radius: 14px;
+  max-width: 92%;
+  max-height: 92%;
+  overflow: auto;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+.modal-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.modal-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.letter-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: 18px;
+  gap: 12px;
+}
+
+#letter-back {
+  margin-right: 0;
+}
+
+#letter-show-pic {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Ending / fleeing button styles */
+.ending-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.ending-buttons {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+#ending-no {
+  position: absolute;
+  right: 0;
+  transition: transform 0.12s ease;
+}
+
+.screen #ending-no:focus {
+  outline: 2px solid #ffcc00;
+}
+
+/* Final screen image */
+.final-image {
+  margin-top: 18px;
+  text-align: center;
+}
+.final-image img {
+  max-width: 100%;
+  border-radius: 14px;
+  box-shadow: 0 14px 32px rgba(0,0,0,0.2);
+}
+
+#letter-next {
+  margin-left: auto;
+}
+
+@media (max-width: 480px) {
+  button {
+    min-width: 110px;
+    padding: 10px 16px;
+    font-size: 16px;
+  }
+  .quiz-buttons {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .app {
+    width: 95%;
+  }
+  button {
+    box-shadow: 0 6px 12px rgba(255, 215, 0, 0.18);
+  }
+}
+
+/* Small fixed site credit shown on every screen */
+.site-credit {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  text-align: center;
+  font-size: 13px;
+  color: rgba(255,255,255,0.85);
+  pointer-events: none;
+  z-index: 1300;
+}
+
+@media (max-width: 480px) {
+  .site-credit { font-size: 12px; bottom: 8px; }
+}
